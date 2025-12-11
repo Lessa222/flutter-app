@@ -61,6 +61,9 @@ class _MyHomePageState extends State<MyHomePage> {
       case 1:
         page = FavoritesPage();
         break;
+      case 2:
+        page = Settings();
+        break;
       default:
         throw UnimplementedError('no widget for $selectedIndex');
     }
@@ -78,6 +81,10 @@ class _MyHomePageState extends State<MyHomePage> {
                 NavigationRailDestination(
                   icon: Icon(Icons.favorite),
                   label: Text('Favorites'),
+                ),
+                NavigationRailDestination(
+                  icon: Icon(Icons.settings),
+                  label: Text('Settings'),
                 ),
               ],
              selectedIndex: selectedIndex,    // ← Change to this.
@@ -183,6 +190,26 @@ class FavoritesPage extends StatelessWidget {
           ListTile(
             title: Text(pair.asPascalCase),
           ),
+      ],
+    );
+  }
+}
+class Settings extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Center(
+          child: Text('Settings Page'),
+        ),
+        Center(
+          child: ElevatedButton(
+            onPressed: () {
+              // Add your onPressed code here!
+            },
+            child: Text('Change Theme'),
+          ),
+        )
       ],
     );
   }
